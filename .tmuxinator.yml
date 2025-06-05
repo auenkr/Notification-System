@@ -1,0 +1,23 @@
+name: notification-system
+root: ./
+
+windows:
+  - IDE:
+      layout: main-vertical
+      panes:
+        - nvim .
+  - docker:
+      panes:
+        - docker compose up
+  - services:
+      layout: tiled
+      panes:
+        - sleep 10 && cd notifier/server && bun run build && bun run start
+        - sleep 10 && cd notifier/orchestrator && bun run build && bun run start
+        - sleep 10 && cd template && bun run build && bun run start
+        - sleep 10 && cd userValidator && bun run build && bun run start
+  - runtime:
+      layout: even-horizontal
+      panes:
+        - sleep 12 && cd notifier/worker/email && bun run start
+        - sleep 5 && cd web/developer && bun run dev

@@ -1,0 +1,6 @@
+# User Validator Server
+
+1. API TOKEN
+2. BLACK LIST
+3. SUPPRESSION LIST
+4. CRUD BLACK LIST
